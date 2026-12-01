@@ -47,8 +47,8 @@
     <header class="bg-slate-900 text-white shadow-md sticky top-0 z-40 border-b border-slate-800">
         <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-                <div id="headerLogoBox" class="w-11 h-11 rounded-xl bg-amber-400/15 border border-amber-400/40 flex items-center justify-center shrink-0 overflow-hidden">
-                    <i data-lucide="graduation-cap" class="w-6 h-6 text-amber-400"></i>
+                <div id="headerLogoBox" class="w-12 h-12 rounded-xl bg-slate-950/60 border border-amber-400/30 flex items-center justify-center shrink-0 overflow-hidden p-0.5">
+                    <!-- Logo PKBM Kartika Bhakti Brebes dirender otomatis dari DEFAULT_PKBM_LOGO_SVG -->
                 </div>
                 <div>
                     <div class="flex items-center gap-2 flex-wrap">
@@ -130,7 +130,7 @@
                         </div>
                         <!-- Kartu Pengawas Ujian + Foto -->
                         <div class="bg-white/10 backdrop-blur-sm border border-white/25 rounded-2xl p-3 flex items-center gap-3 shrink-0">
-                            <img id="introTutorAvatar" src="https://placehold.co/96x96/1e3a8a/fbbf24?text=PGW" alt="Foto Pengawas" class="w-12 h-12 rounded-xl object-cover border-2 border-amber-300/80 bg-slate-800 shrink-0">
+                            <img id="introTutorAvatar" src="https://placehold.co/90x120/1e3a8a/fbbf24?text=PGW" alt="Foto Pengawas" class="w-12 h-16 aspect-[3/4] rounded-xl object-cover object-top border-2 border-amber-300/80 bg-slate-800 shrink-0">
                             <div>
                                 <p class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">Pengawas Ujian</p>
                                 <p id="introTutorName" class="text-sm font-extrabold text-white leading-tight">Nur Alam Ali, S.Pd.</p>
@@ -188,16 +188,16 @@
                     <!-- Verifikasi Kamera / Foto Kehadiran -->
                     <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <div class="flex items-center gap-3">
-                                <div id="photoPreviewBox" class="w-14 h-14 rounded-xl bg-slate-200 border border-slate-300 flex items-center justify-center overflow-hidden shrink-0">
+                            <div class="flex items-center gap-3.5">
+                                <div id="photoPreviewBox" class="w-14 aspect-[3/4] rounded-xl bg-slate-200 border border-slate-300 flex items-center justify-center overflow-hidden shrink-0 shadow-xs">
                                     <i data-lucide="camera" class="w-6 h-6 text-slate-500"></i>
                                 </div>
                                 <div>
                                     <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800">
-                                        Foto Kehadiran Peserta (Opsional)
+                                        Foto Kehadiran Peserta — Rasio 3x4 (Opsional)
                                     </h3>
                                     <p class="text-xs text-slate-500 mt-0.5">
-                                        Ambil swafoto langsung atau unggah foto untuk bukti kehadiran ujian.
+                                        Ambil swafoto langsung atau unggah pas foto 3x4 untuk bukti kehadiran ujian.
                                     </p>
                                 </div>
                             </div>
@@ -215,7 +215,11 @@
                         </div>
 
                         <div id="cameraStreamContainer" class="hidden mt-4 pt-4 border-t border-slate-200 flex flex-col items-center gap-3">
-                            <video id="cameraVideo" autoplay playsinline class="w-full max-w-xs rounded-xl bg-black border border-slate-300 aspect-video object-cover"></video>
+                            <div class="relative w-44 aspect-[3/4] rounded-xl overflow-hidden bg-black border-2 border-blue-900 shadow-sm">
+                                <video id="cameraVideo" autoplay playsinline class="w-full h-full object-cover"></video>
+                                <div class="pointer-events-none absolute inset-2 border border-dashed border-amber-300/80 rounded-lg"></div>
+                            </div>
+                            <p class="text-[11px] font-semibold text-slate-500">Posisikan wajah di dalam bingkai pas foto 3x4</p>
                             <div class="flex items-center gap-2">
                                 <button type="button" id="capturePhotoBtn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
                                     <i data-lucide="aperture" class="w-4 h-4"></i>
@@ -258,7 +262,7 @@
         <section id="examWorkspaceView" class="hidden space-y-5">
             <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
                 <div class="flex items-center gap-3">
-                    <div id="activeStudentAvatar" class="w-11 h-11 rounded-xl bg-blue-900 text-white font-extrabold flex items-center justify-center text-sm overflow-hidden shrink-0">
+                    <div id="activeStudentAvatar" class="w-10 aspect-[3/4] rounded-xl bg-blue-900 text-white font-extrabold flex items-center justify-center text-sm overflow-hidden shrink-0">
                         PS
                     </div>
                     <div>
@@ -359,10 +363,13 @@
             <div id="printableResultCard" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                 <div class="bg-slate-900 text-white p-6 sm:p-7 border-b-4 border-amber-400">
                     <div class="flex flex-wrap items-center justify-between gap-4">
-                        <div>
-                            <p class="text-xs font-bold uppercase tracking-widest text-amber-400">BUKTI HASIL EVALUASI PEMBELAJARAN</p>
-                            <h2 id="resOrgName" class="text-xl sm:text-2xl font-extrabold mt-0.5">PKBM KARTIKA BHAKTI</h2>
-                            <p class="text-xs text-slate-300 mt-1">Pendidikan Kesetaraan Program Paket A, Paket B &amp; Paket C</p>
+                        <div class="flex items-center gap-3.5">
+                            <div id="resCardLogoBox" class="w-14 h-14 rounded-xl bg-slate-950/60 border border-amber-400/30 flex items-center justify-center shrink-0 overflow-hidden p-0.5"></div>
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-widest text-amber-400">BUKTI HASIL EVALUASI PEMBELAJARAN</p>
+                                <h2 id="resOrgName" class="text-xl sm:text-2xl font-extrabold mt-0.5">PKBM KARTIKA BHAKTI</h2>
+                                <p class="text-xs text-slate-300 mt-1">Pendidikan Kesetaraan Program Paket A, Paket B &amp; Paket C</p>
+                            </div>
                         </div>
                         <div class="text-right">
                             <span id="resExamTypeBadge" class="inline-block px-3 py-1 rounded-lg bg-blue-800 text-white text-xs font-bold">PAS</span>
@@ -372,26 +379,39 @@
                 </div>
 
                 <div class="p-6 sm:p-8 space-y-6">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs sm:text-sm">
-                        <div>
-                            <p class="text-slate-500 text-xs">Nama Lengkap Peserta</p>
-                            <p id="resStudentName" class="font-extrabold text-slate-900 text-base">-</p>
+                    <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs sm:text-sm">
+                        <!-- Pas Foto 3x4 Peserta Waktu Pendaftaran -->
+                        <div class="shrink-0 text-center">
+                            <img id="resStudentAvatar" src="https://placehold.co/90x120/e2e8f0/475569?text=FOTO+3x4" alt="Foto Peserta" class="w-20 aspect-[3/4] rounded-xl object-cover object-top border-2 border-blue-900/30 bg-white shadow-xs mx-auto">
+                            <span class="block text-[10px] font-bold text-slate-500 mt-1">Foto Peserta</span>
                         </div>
-                        <div>
-                            <p class="text-slate-500 text-xs">Program &amp; Kelas</p>
-                            <p id="resPaketKelas" class="font-bold text-slate-800">-</p>
-                        </div>
-                        <div>
-                            <p class="text-slate-500 text-xs">Mata Pelajaran</p>
-                            <p id="resSubject" class="font-bold text-blue-900">-</p>
-                        </div>
-                        <div class="flex items-center gap-2.5">
-                            <img id="resTutorAvatar" src="https://placehold.co/64x64/1e3a8a/fbbf24?text=PGW" alt="Pengawas" class="w-9 h-9 rounded-lg object-cover border border-slate-300 shrink-0">
+
+                        <div class="flex-1 w-full grid grid-cols-1 sm:grid-cols-2 gap-4 text-center sm:text-left">
                             <div>
-                                <p class="text-slate-500 text-[11px]">Pengawas Ujian</p>
-                                <p id="resTutorName" class="font-bold text-slate-800 text-xs sm:text-sm">-</p>
+                                <p class="text-slate-500 text-xs">Nama Lengkap Peserta</p>
+                                <p id="resStudentName" class="font-extrabold text-slate-900 text-base">-</p>
+                            </div>
+                            <div>
+                                <p class="text-slate-500 text-xs">Program &amp; Kelas</p>
+                                <p id="resPaketKelas" class="font-bold text-slate-800">-</p>
+                            </div>
+                            <div>
+                                <p class="text-slate-500 text-xs">Mata Pelajaran</p>
+                                <p id="resSubject" class="font-bold text-blue-900">-</p>
+                            </div>
+                            <div class="flex items-center justify-center sm:justify-start gap-2.5">
+                                <img id="resTutorAvatar" src="https://placehold.co/60x80/1e3a8a/fbbf24?text=PGW" alt="Pengawas" class="w-9 aspect-[3/4] rounded-lg object-cover object-top border border-slate-300 shrink-0">
+                                <div class="text-left">
+                                    <p class="text-slate-500 text-[11px]">Pengawas Ujian</p>
+                                    <p id="resTutorName" class="font-bold text-slate-800 text-xs sm:text-sm">-</p>
+                                </div>
                             </div>
                         </div>
+                    </div>
+
+                    <!-- Pesan Motivasi Kelulusan / Remidial -->
+                    <div id="resMotivationBox" class="p-4 rounded-2xl border-2 bg-emerald-50 border-emerald-300 text-emerald-950 text-xs sm:text-sm font-bold leading-relaxed text-center shadow-xs">
+                        "Alhamdulillah, lulus! Ini bukan garis finis, melainkan garis awal untuk tantangan yang lebih besar. Tetap membumi, terus belajar, dan jangan pernah merasa paling pintar." 🎓
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
@@ -507,7 +527,11 @@
                         </div>
                         <button type="button" id="copyQuickScheduleLinkBtn" class="px-4 py-2 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-sm cursor-pointer">
                             <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                            <span>Salin Tautan Sesuai Pilihan Ini</span>
+                            <span>Salin Tautan</span>
+                        </button>
+                        <button type="button" id="shareQuickScheduleWaBtn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-sm cursor-pointer">
+                            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                            <span>Bagikan ke WA Grup</span>
                         </button>
                     </div>
 
@@ -780,9 +804,9 @@
                                 </div>
                                 <div class="flex flex-wrap items-center justify-between gap-2">
                                     <div class="flex items-center gap-2.5">
-                                        <img id="newTutorPhotoPreview" src="https://placehold.co/80x80/1e3a8a/fbbf24?text=FOTO" alt="Pratinjau Foto" class="w-10 h-10 rounded-xl object-cover border border-slate-300">
+                                        <img id="newTutorPhotoPreview" src="https://placehold.co/75x100/1e3a8a/fbbf24?text=3x4" alt="Pratinjau Foto" class="w-10 aspect-[3/4] rounded-xl object-cover object-top border border-slate-300">
                                         <label class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-bold cursor-pointer">
-                                            Pilih Foto Pengawas
+                                            Pilih Foto 3x4
                                             <input type="file" id="newTutorPhotoInput" accept="image/*" class="hidden">
                                         </label>
                                     </div>
@@ -917,9 +941,13 @@
                 </div>
                 <div>
                     <label class="block font-bold uppercase text-slate-700 mb-1">Tautan Ujian Siap Bagikan</label>
-                    <div class="flex gap-2">
+                    <div class="flex flex-wrap sm:flex-nowrap gap-2">
                         <input type="text" id="generatedScheduleLinkInput" readonly class="flex-1 px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 font-mono text-[11px]">
                         <button type="button" id="copyGeneratedScheduleLinkBtn" class="px-4 py-2.5 rounded-xl bg-blue-900 hover:bg-blue-800 text-white font-extrabold shrink-0 cursor-pointer">Salin Link</button>
+                        <button type="button" id="shareGeneratedScheduleWaBtn" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shrink-0 flex items-center gap-1.5 cursor-pointer">
+                            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                            <span>Bagikan ke WA</span>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -1017,6 +1045,167 @@
                 photo: 'https://placehold.co/96x96/7c2d12/fde68a?text=BS'
             }
         ];
+
+        // Vektor SVG presisi Logo Resmi PKBM Kartika Bhakti Brebes (kelopak 5 lapis, teks melengkung, 3 bintang, padi & kapas, buku, api merah, botol tinta & pena biru)
+        const DEFAULT_PKBM_LOGO_SVG = `
+            <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" class="w-full h-full object-contain">
+                <defs>
+                    <radialGradient id="pkbmCenterGlow" cx="50%" cy="52%" r="36%">
+                        <stop offset="0%" stop-color="#fff8eb" stop-opacity="0.95"/>
+                        <stop offset="55%" stop-color="#f7b267" stop-opacity="0.55"/>
+                        <stop offset="100%" stop-color="#e86f1c" stop-opacity="0"/>
+                    </radialGradient>
+                    <linearGradient id="pkbmPetalOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#312783"/>
+                        <stop offset="50%" stop-color="#1b1464"/>
+                        <stop offset="100%" stop-color="#120c45"/>
+                    </linearGradient>
+                    <linearGradient id="pkbmOrangeBody" x1="20%" y1="10%" x2="80%" y2="90%">
+                        <stop offset="0%" stop-color="#f37021"/>
+                        <stop offset="100%" stop-color="#d95b12"/>
+                    </linearGradient>
+                    <linearGradient id="pkbmGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#fff066"/>
+                        <stop offset="50%" stop-color="#f7c600"/>
+                        <stop offset="100%" stop-color="#c99300"/>
+                    </linearGradient>
+                    <linearGradient id="pkbmFeatherBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#1d70b8"/>
+                        <stop offset="60%" stop-color="#004a99"/>
+                        <stop offset="100%" stop-color="#002b5c"/>
+                    </linearGradient>
+                    <path id="pkbmTopArc" d="M 108,295 A 145,145 0 1,1 392,295" />
+                    <path id="pkbmBottomArc" d="M 155,390 A 150,150 0 0,0 345,390" />
+                </defs>
+
+                <!-- Bingkai Kelopak 5 Lapis (Luar Biru Tua, Putih, Abu, Oranye) -->
+                <path d="M250,18 C275,78 338,108 408,95 C382,158 408,225 468,262 C405,295 375,358 395,425 C330,405 270,432 250,486 C230,432 170,405 105,425 C125,358 95,295 32,262 C92,225 118,158 92,95 C162,108 225,78 250,18 Z"
+                      fill="url(#pkbmPetalOuter)" stroke="#b8c0cc" stroke-width="4"/>
+                <path d="M250,30 C273,86 332,114 397,102 C373,161 397,223 453,258 C394,289 366,348 385,410 C324,392 268,417 250,468 C232,417 176,392 115,410 C134,348 106,289 47,258 C103,223 127,161 103,102 C168,114 227,86 250,30 Z"
+                      fill="#ffffff"/>
+                <path d="M250,41 C271,94 327,120 388,109 C365,164 388,223 441,256 C385,285 359,341 376,399 C319,382 267,406 250,454 C233,406 181,382 124,399 C141,341 115,285 59,256 C112,223 135,164 112,109 C173,120 229,94 250,41 Z"
+                      fill="#2b2e34"/>
+                <path d="M250,47 C270,98 324,123 382,113 C360,166 382,222 433,254 C379,282 354,336 371,392 C316,376 266,399 250,445 C234,399 184,376 129,392 C146,336 121,282 67,254 C118,222 140,166 118,113 C176,123 230,98 250,47 Z"
+                      fill="url(#pkbmOrangeBody)"/>
+
+                <!-- Pendar Cahaya Tengah -->
+                <circle cx="250" cy="255" r="145" fill="url(#pkbmCenterGlow)"/>
+
+                <!-- Teks Melengkung Atas: PKBM KARTIKA BHAKTI -->
+                <text font-family="Arial Black, Inter, sans-serif" font-size="24" font-weight="900" fill="#0b0b0b" letter-spacing="3.5">
+                    <textPath href="#pkbmTopArc" startOffset="50%" text-anchor="middle">PKBM KARTIKA BHAKTI</textPath>
+                </text>
+
+                <!-- Teks Melengkung Bawah: BREBES -->
+                <text font-family="Arial Black, Inter, sans-serif" font-size="26" font-weight="900" fill="#0b0b0b" letter-spacing="4">
+                    <textPath href="#pkbmBottomArc" startOffset="50%" text-anchor="middle">BREBES</textPath>
+                </text>
+
+                <!-- Bintang Atas Tengah -->
+                <polygon points="250,126 256,143 274,143 260,153 265,170 250,160 235,170 240,153 226,143 244,143"
+                         fill="url(#pkbmGoldGrad)" stroke="#7a5900" stroke-width="1.5"/>
+
+                <!-- Bintang Kiri Bawah -->
+                <polygon points="135,335 141,351 158,351 144,361 149,377 135,367 121,377 126,361 112,351 129,351"
+                         fill="url(#pkbmGoldGrad)" stroke="#7a5900" stroke-width="1.5"/>
+
+                <!-- Bintang Kanan Bawah -->
+                <polygon points="365,335 371,351 388,351 374,361 379,377 365,367 351,377 356,361 342,351 359,351"
+                         fill="url(#pkbmGoldGrad)" stroke="#7a5900" stroke-width="1.5"/>
+
+                <!-- Rangkaian Kapas Kiri (Daun Hijau & Bunga Kapas Putih) -->
+                <g stroke="#143d1e" stroke-width="1.5">
+                    <path d="M212,355 C155,320 132,235 198,155" fill="none" stroke="#1b5e20" stroke-width="4.5" stroke-linecap="round"/>
+                    <!-- Daun & Kapas -->
+                    <path d="M202,345 C180,348 168,334 176,322 C188,325 198,334 202,345 Z" fill="#1e7e34"/>
+                    <circle cx="176" cy="318" r="10" fill="#ffffff"/><circle cx="185" cy="313" r="8" fill="#f1f8e9"/>
+                    <path d="M174,312 C152,310 142,294 152,282 C164,288 172,299 174,312 Z" fill="#1e7e34"/>
+                    <circle cx="152" cy="278" r="10" fill="#ffffff"/><circle cx="162" cy="274" r="8" fill="#f1f8e9"/>
+                    <path d="M156,272 C134,264 128,246 140,236 C150,244 156,258 156,272 Z" fill="#1e7e34"/>
+                    <circle cx="144" cy="232" r="10" fill="#ffffff"/><circle cx="155" cy="230" r="8" fill="#f1f8e9"/>
+                    <path d="M154,228 C134,215 134,196 148,188 C156,198 158,214 154,228 Z" fill="#1e7e34"/>
+                    <circle cx="156" cy="184" r="10" fill="#ffffff"/><circle cx="167" cy="185" r="8" fill="#f1f8e9"/>
+                    <path d="M168,184 C156,166 164,148 180,146 C182,158 178,172 168,184 Z" fill="#1e7e34"/>
+                    <circle cx="188" cy="152" r="9" fill="#ffffff"/><circle cx="198" cy="155" r="7" fill="#f1f8e9"/>
+                    <!-- Pangkal Tangkai Emas -->
+                    <path d="M212,355 C218,365 208,376 202,368" fill="none" stroke="#eab308" stroke-width="3.5" stroke-linecap="round"/>
+                </g>
+
+                <!-- Rangkaian Padi Kanan (Bulir Padi Emas) -->
+                <g fill="url(#pkbmGoldGrad)" stroke="#7a5900" stroke-width="1.3">
+                    <path d="M288,355 C345,320 368,235 302,155" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
+                    <ellipse cx="298" cy="340" rx="6" ry="13" transform="rotate(-35 298 340)"/>
+                    <ellipse cx="316" cy="322" rx="6" ry="13" transform="rotate(-25 316 322)"/>
+                    <ellipse cx="331" cy="300" rx="6" ry="13" transform="rotate(-15 331 300)"/>
+                    <ellipse cx="342" cy="276" rx="6" ry="13" transform="rotate(-5 342 276)"/>
+                    <ellipse cx="346" cy="250" rx="6" ry="13" transform="rotate(8 346 250)"/>
+                    <ellipse cx="343" cy="224" rx="6" ry="13" transform="rotate(20 343 224)"/>
+                    <ellipse cx="334" cy="198" rx="6" ry="13" transform="rotate(32 334 198)"/>
+                    <ellipse cx="319" cy="175" rx="6" ry="13" transform="rotate(44 319 175)"/>
+                    <ellipse cx="301" cy="158" rx="5.5" ry="12" transform="rotate(55 301 158)"/>
+                    <!-- Bulir Sisi Dalam -->
+                    <ellipse cx="288" cy="325" rx="5.5" ry="12" transform="rotate(-65 288 325)"/>
+                    <ellipse cx="304" cy="304" rx="5.5" ry="12" transform="rotate(-55 304 304)"/>
+                    <ellipse cx="316" cy="280" rx="5.5" ry="12" transform="rotate(-45 316 280)"/>
+                    <ellipse cx="323" cy="254" rx="5.5" ry="12" transform="rotate(-32 323 254)"/>
+                    <ellipse cx="322" cy="228" rx="5.5" ry="12" transform="rotate(-20 322 228)"/>
+                    <ellipse cx="314" cy="202" rx="5.5" ry="12" transform="rotate(-8 314 202)"/>
+                    <ellipse cx="300" cy="180" rx="5.5" ry="12" transform="rotate(6 300 180)"/>
+                    <!-- Pangkal Tangkai Emas -->
+                    <path d="M288,355 C282,365 292,376 298,368" fill="none" stroke="#eab308" stroke-width="3.5" stroke-linecap="round"/>
+                </g>
+
+                <!-- Buku Terbuka -->
+                <g>
+                    <!-- Sampul Hitam Bawah -->
+                    <path d="M180,296 Q216,286 250,304 Q284,286 320,296 L325,290 Q284,278 250,296 Q216,278 175,290 Z" fill="#111827"/>
+                    <!-- Halaman Kiri & Kanan Putih -->
+                    <path d="M182,290 L194,230 Q224,225 250,242 L250,296 Q216,280 182,290 Z" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+                    <path d="M318,290 L306,230 Q276,225 250,242 L250,296 Q284,280 318,290 Z" fill="#f8fafc" stroke="#1f2937" stroke-width="2"/>
+                    <!-- Garis Tulisan Buku -->
+                    <g stroke="#4b5563" stroke-width="1.5" stroke-linecap="round">
+                        <line x1="201" y1="244" x2="238" y2="249"/>
+                        <line x1="199" y1="255" x2="238" y2="260"/>
+                        <line x1="196" y1="266" x2="238" y2="271"/>
+                        <line x1="194" y1="277" x2="238" y2="282"/>
+                        <line x1="299" y1="244" x2="262" y2="249"/>
+                        <line x1="301" y1="255" x2="262" y2="260"/>
+                        <line x1="304" y1="266" x2="262" y2="271"/>
+                        <line x1="306" y1="277" x2="262" y2="282"/>
+                    </g>
+                </g>
+
+                <!-- Pelita Hitam & Kuncup Nyala Api Merah -->
+                <g>
+                    <!-- Penyangga Hitam -->
+                    <path d="M226,236 Q250,245 274,236 L270,244 Q250,252 230,244 Z" fill="#111827"/>
+                    <circle cx="232" cy="249" r="4" fill="#111827"/>
+                    <circle cx="243" cy="254" r="4.5" fill="#111827"/>
+                    <circle cx="257" cy="254" r="4.5" fill="#111827"/>
+                    <circle cx="268" cy="249" r="4" fill="#111827"/>
+                    <!-- Kuncup Bunga / Api Merah -->
+                    <path d="M250,238 C222,235 215,204 234,186 C237,196 241,200 243,198 C240,185 245,172 250,165 C255,172 260,185 257,198 C259,200 263,196 266,186 C285,204 278,235 250,238 Z"
+                          fill="#dc2626" stroke="#7f1d1d" stroke-width="1.8"/>
+                    <path d="M244,234 C236,220 238,204 246,195" fill="none" stroke="#991b1b" stroke-width="1.5"/>
+                    <path d="M256,234 C264,220 262,204 254,195" fill="none" stroke="#991b1b" stroke-width="1.5"/>
+                </g>
+
+                <!-- Botol Tinta Hitam (Kiri Bawah Buku) -->
+                <g>
+                    <rect x="206" y="303" width="18" height="6" rx="1.5" fill="#111827"/>
+                    <path d="M202,311 L228,311 L231,334 Q215,338 199,334 Z" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+                    <path d="M206,317 L224,317" stroke="#e5e7eb" stroke-width="1.5"/>
+                </g>
+
+                <!-- Pena Bulu Biru & Goresan Tinta -->
+                <g>
+                    <path d="M248,334 C262,332 284,334 286,342 C287,348 276,351 272,346 C269,342 275,338 280,341" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M248,334 C264,302 288,274 316,252 C304,282 284,308 256,324 L248,334 Z"
+                          fill="url(#pkbmFeatherBlue)" stroke="#0f172a" stroke-width="1.2"/>
+                    <path d="M248,334 L314,254" stroke="#93c5fd" stroke-width="1.5" stroke-linecap="round"/>
+                </g>
+            </svg>
+        `;
 
         const GOOGLE_APPS_SCRIPT_CODE = `// ============================================================================
 // GOOGLE APPS SCRIPT - EVALUASI PEMBELAJARAN PKBM KARTIKA BHAKTI
@@ -1673,18 +1862,29 @@ function upsertRowToSheet(ss, sheetName, headers, rowData) {
             return `${(name || '').trim().toLowerCase()}|${paket}|${kelas}`;
         }
 
-        function compressImageFile(file, maxWidth = 320, quality = 0.78) {
+        function compressImageFile(file, maxWidth = 300, quality = 0.8) {
             return new Promise((resolve) => {
                 const reader = new FileReader();
                 reader.onload = (ev) => {
                     const img = new Image();
                     img.onload = () => {
-                        const scale = Math.min(1, maxWidth / img.width);
+                        // Potong otomatis ke rasio pas foto 3x4 (lebar : tinggi = 3 : 4)
+                        const targetRatio = 3 / 4;
+                        let srcX = 0, srcY = 0, srcW = img.width, srcH = img.height;
+                        if (img.width / img.height > targetRatio) {
+                            srcW = Math.round(img.height * targetRatio);
+                            srcX = Math.round((img.width - srcW) / 2);
+                        } else {
+                            srcH = Math.round(img.width / targetRatio);
+                            srcY = Math.round((img.height - srcH) / 2);
+                        }
+                        const outW = Math.min(maxWidth, srcW);
+                        const outH = Math.round(outW * (4 / 3));
                         const canvas = document.createElement('canvas');
-                        canvas.width = Math.round(img.width * scale);
-                        canvas.height = Math.round(img.height * scale);
+                        canvas.width = outW;
+                        canvas.height = outH;
                         const ctx = canvas.getContext('2d');
-                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        ctx.drawImage(img, srcX, srcY, srcW, srcH, 0, 0, outW, outH);
                         resolve(canvas.toDataURL('image/jpeg', quality));
                     };
                     img.onerror = () => resolve(ev.target.result);
@@ -1700,31 +1900,33 @@ function upsertRowToSheet(ss, sheetName, headers, rowData) {
         function getActiveTutor() {
             const tutors = (appConfig.tutors && appConfig.tutors.length) ? appConfig.tutors : DEFAULT_TUTORS;
             if (activeScheduleLinkParams && activeScheduleLinkParams.tutorId) {
-                const linkTutor = tutors.find(t => t.id === activeScheduleLinkParams.tutorId);
-                if (linkTutor) return linkTutor;
+                const fromLink = tutors.find(t => t.id === activeScheduleLinkParams.tutorId);
+                if (fromLink) return fromLink;
             }
             return tutors.find(t => t.id === appConfig.activeTutorId) || tutors[0];
         }
 
         function renderBrandAndTutorUI() {
-            const headerOrgName = document.getElementById('headerOrgName');
-            if (headerOrgName) headerOrgName.textContent = appConfig.orgName || 'PKBM KARTIKA BHAKTI';
-
-            const logoBox = document.getElementById('headerLogoBox');
-            const previewLogoBox = document.getElementById('settingOrgLogoPreview');
-            if (appConfig.orgLogo) {
-                if (logoBox) logoBox.innerHTML = `<img src="${appConfig.orgLogo}" alt="Logo" class="w-full h-full object-cover">`;
-                if (previewLogoBox) previewLogoBox.innerHTML = `<img src="${appConfig.orgLogo}" alt="Logo" class="w-full h-full object-cover">`;
-            } else {
-                if (logoBox) logoBox.innerHTML = `<i data-lucide="graduation-cap" class="w-6 h-6 text-amber-400"></i>`;
-                if (previewLogoBox) previewLogoBox.innerHTML = `<i data-lucide="graduation-cap" class="w-6 h-6"></i>`;
-            }
+            const orgName = appConfig.orgName || 'PKBM KARTIKA BHAKTI';
+            const headerOrg = document.getElementById('headerOrgName');
+            if (headerOrg) headerOrg.textContent = orgName;
 
             const introBadge = document.getElementById('introExamBadge');
             if (introBadge) introBadge.textContent = appConfig.examType || 'PENILAIAN AKHIR SEMESTER (PAS)';
 
-            const introDur = document.getElementById('introDurationLabel');
-            if (introDur) introDur.textContent = `${appConfig.durationMinutes || 90} Menit`;
+            const durLabel = document.getElementById('introDurationLabel');
+            if (durLabel) durLabel.textContent = `${appConfig.durationMinutes || 90} Menit`;
+
+            const logoBox = document.getElementById('headerLogoBox');
+            const settingLogoPreview = document.getElementById('settingOrgLogoPreview');
+            const resCardLogoBox = document.getElementById('resCardLogoBox');
+            const logoMarkup = appConfig.orgLogo
+                ? `<img src="${appConfig.orgLogo}" alt="Logo ${orgName}" class="w-full h-full object-contain">`
+                : DEFAULT_PKBM_LOGO_SVG;
+
+            if (logoBox) logoBox.innerHTML = logoMarkup;
+            if (settingLogoPreview) settingLogoPreview.innerHTML = logoMarkup;
+            if (resCardLogoBox) resCardLogoBox.innerHTML = logoMarkup;
 
             const tutor = getActiveTutor();
             if (tutor) {
@@ -1733,7 +1935,7 @@ function upsertRowToSheet(ss, sheetName, headers, rowData) {
                 const avatarEl = document.getElementById('introTutorAvatar');
                 if (nameEl) nameEl.textContent = tutor.name;
                 if (roleEl) roleEl.textContent = tutor.role || 'Pengawas Ujian';
-                if (avatarEl) avatarEl.src = tutor.photo || `https://placehold.co/96x96/1e3a8a/fbbf24?text=${encodeURIComponent(tutor.name.slice(0, 2).toUpperCase())}`;
+                if (avatarEl) avatarEl.src = tutor.photo || `https://placehold.co/90x120/1e3a8a/fbbf24?text=${encodeURIComponent(tutor.name.slice(0, 2).toUpperCase())}`;
             }
 
             const statusText = document.getElementById('headerCloudStatusText');
@@ -1892,14 +2094,32 @@ function upsertRowToSheet(ss, sheetName, headers, rowData) {
         document.getElementById('capturePhotoBtn')?.addEventListener('click', () => {
             const video = document.getElementById('cameraVideo');
             if (!video || !video.videoWidth) return;
+            // Potong tangkapan kamera ke proporsi pas foto 3x4
+            const targetRatio = 3 / 4;
+            let srcX = 0, srcY = 0, srcW = video.videoWidth, srcH = video.videoHeight;
+            if (video.videoWidth / video.videoHeight > targetRatio) {
+                srcW = Math.round(video.videoHeight * targetRatio);
+                srcX = Math.round((video.videoWidth - srcW) / 2);
+            } else {
+                srcH = Math.round(video.videoWidth / targetRatio);
+                srcY = Math.round((video.videoHeight - srcH) / 2);
+            }
             const canvas = document.createElement('canvas');
             canvas.width = 240;
-            canvas.height = Math.round((video.videoHeight / video.videoWidth) * 240);
-            canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
-            capturedStudentPhoto = canvas.toDataURL('image/jpeg', 0.8);
-            document.getElementById('photoPreviewBox').innerHTML = `<img src="${capturedStudentPhoto}" alt="Foto Peserta" class="w-full h-full object-cover">`;
+            canvas.height = 320;
+            canvas.getContext('2d').drawImage(video, srcX, srcY, srcW, srcH, 0, 0, 240, 320);
+            capturedStudentPhoto = canvas.toDataURL('image/jpeg', 0.82);
+            document.getElementById('photoPreviewBox').innerHTML = `<img src="${capturedStudentPhoto}" alt="Foto Peserta 3x4" class="w-full h-full object-cover object-top">`;
             document.getElementById('closeCameraBtn').click();
-            showToast('Foto kehadiran berhasil diambil!', 'success');
+            showToast('Pas foto 3x4 kehadiran berhasil diambil!', 'success');
+        });
+
+        document.getElementById('uploadPhotoInput')?.addEventListener('change', async (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            capturedStudentPhoto = await compressImageFile(file, 240, 0.82);
+            document.getElementById('photoPreviewBox').innerHTML = `<img src="${capturedStudentPhoto}" alt="Foto Peserta 3x4" class="w-full h-full object-cover object-top">`;
+            showToast('Pas foto 3x4 kehadiran berhasil diunggah!', 'success');
         });
 
         document.getElementById('uploadPhotoInput')?.addEventListener('change', async (e) => {
@@ -2251,10 +2471,35 @@ function upsertRowToSheet(ss, sheetName, headers, rowData) {
             document.getElementById('resStudentName').textContent = sub.studentName;
             document.getElementById('resPaketKelas').textContent = `${sub.paket} • ${sub.kelas}`;
             document.getElementById('resSubject').textContent = sub.subject;
+
+            const studentAvatarEl = document.getElementById('resStudentAvatar');
+            if (studentAvatarEl) {
+                const initials = (sub.studentName || 'PS').trim().slice(0, 2).toUpperCase();
+                studentAvatarEl.src = sub.photo || `https://placehold.co/90x120/1e3a8a/ffffff?text=${encodeURIComponent(initials)}`;
+            }
+
+            const resCardLogoBox = document.getElementById('resCardLogoBox');
+            if (resCardLogoBox) {
+                resCardLogoBox.innerHTML = appConfig.orgLogo
+                    ? `<img src="${appConfig.orgLogo}" alt="Logo" class="w-full h-full object-contain">`
+                    : DEFAULT_PKBM_LOGO_SVG;
+            }
+
             document.getElementById('resTutorName').textContent = sub.tutorName || '-';
             const tutorImg = document.getElementById('resTutorAvatar');
             if (tutorImg) {
-                tutorImg.src = sub.tutorPhoto || `https://placehold.co/64x64/1e3a8a/fbbf24?text=${encodeURIComponent((sub.tutorName || 'PG').slice(0, 2).toUpperCase())}`;
+                tutorImg.src = sub.tutorPhoto || `https://placehold.co/60x80/1e3a8a/fbbf24?text=${encodeURIComponent((sub.tutorName || 'PG').slice(0, 2).toUpperCase())}`;
+            }
+
+            const motivationBox = document.getElementById('resMotivationBox');
+            if (motivationBox) {
+                if (passed) {
+                    motivationBox.className = 'p-4 rounded-2xl border-2 bg-emerald-50 border-emerald-300 text-emerald-950 text-xs sm:text-sm font-bold leading-relaxed text-center shadow-xs';
+                    motivationBox.textContent = '"Alhamdulillah, lulus! Ini bukan garis finis, melainkan garis awal untuk tantangan yang lebih besar. Tetap membumi, terus belajar, dan jangan pernah merasa paling pintar." 🎓';
+                } else {
+                    motivationBox.className = 'p-4 rounded-2xl border-2 bg-amber-50 border-amber-300 text-amber-950 text-xs sm:text-sm font-bold leading-relaxed text-center shadow-xs';
+                    motivationBox.textContent = '"Gagal hari ini bukan berarti kalah selamanya. Ini cuma cara semesta bilang, \'Persiapkan dirimu lebih baik lagi untuk kejutan yang lebih besar.\'" 💪🔥';
+                }
             }
 
             document.getElementById('resFinalScore').textContent = sub.finalScore;
@@ -2370,7 +2615,11 @@ function upsertRowToSheet(ss, sheetName, headers, rowData) {
             const paketVal = paketSel.value || 'ALL';
             const prevKelas = kelasSel.value || 'ALL';
             const classOptions = paketVal === 'ALL'
-                ? [...DEFAULT_CURRICULUM['Paket A'].classes, ...DEFAULT_CURRICULUM['Paket B'].classes, ...DEFAULT_CURRICULUM['Paket C'].classes]
+                ? [
+                    ...(DEFAULT_CURRICULUM['Paket A']?.classes || []),
+                    ...(DEFAULT_CURRICULUM['Paket B']?.classes || []),
+                    ...(DEFAULT_CURRICULUM['Paket C']?.classes || [])
+                ]
                 : (DEFAULT_CURRICULUM[paketVal]?.classes || []);
 
             kelasSel.innerHTML = '<option value="ALL">Semua Kelas</option>' +
@@ -2386,7 +2635,9 @@ function upsertRowToSheet(ss, sheetName, headers, rowData) {
 
             const tutors = (appConfig.tutors && appConfig.tutors.length) ? appConfig.tutors : DEFAULT_TUTORS;
             tutorSel.innerHTML = tutors.map(t => `<option value="${t.id}">${t.name} — ${t.role || 'Pengawas'}</option>`).join('');
-            tutorSel.value = appConfig.activeTutorId || tutors[0].id;
+            if (tutors.some(t => t.id === appConfig.activeTutorId)) {
+                tutorSel.value = appConfig.activeTutorId;
+            }
         }
 
         document.getElementById('adminBarPaketSelect')?.addEventListener('change', () => {
@@ -2408,14 +2659,44 @@ function upsertRowToSheet(ss, sheetName, headers, rowData) {
             }
         });
 
+        document.getElementById('adminBarSubjectSelect')?.addEventListener('change', () => {
+            const subjVal = document.getElementById('adminBarSubjectSelect').value;
+            const searchInp = document.getElementById('searchSubmissionInput');
+            if (searchInp) {
+                searchInp.value = subjVal === 'ALL' ? '' : subjVal;
+                renderGroupedSubmissionsTable();
+            }
+        });
+
         document.getElementById('adminBarTutorSelect')?.addEventListener('change', (e) => {
             appConfig.activeTutorId = e.target.value;
             saveConfigToStorage();
             renderBrandAndTutorUI();
-            showToast('Pengawas ujian aktif diperbarui!', 'success');
+            renderTutorsList();
+            showToast('Pengawas ujian aktif diperbarui!', 'info');
         });
 
-        document.getElementById('copyQuickScheduleLinkBtn')?.addEventListener('click', () => {
+        function buildWhatsAppShareUrl(shareLink, paketLabel, kelasLabel, subjectLabel, tutorName) {
+            const org = appConfig.orgName || 'PKBM Kartika Bhakti';
+            const msg = [
+                `Halo Warga Belajar ${org}! 👋🔥`,
+                `Semangat pagi, pejuang ilmu! Hari ini adalah kesempatan baru untuk selangkah lebih dekat menuju cita-cita. Jangan lupa, setiap usaha kecil yang kamu lakukan hari ini akan membuahkan hasil besar di masa depan. 💪✨`,
+                ``,
+                `📚 *Program & Kelas:* ${paketLabel} (${kelasLabel})`,
+                `📖 *Mata Pelajaran:* ${subjectLabel}`,
+                `👨‍🏫 *Pengawas Ujian:* ${tutorName}`,
+                ``,
+                `Yuk, kerjakan tugasmu dengan fokus, teliti, dan penuh percaya diri!`,
+                `👉 Klik link di bawah ini untuk mulai mengerjakan:`,
+                `${shareLink}`,
+                ``,
+                `Selamat mengerjakan dan semoga sukses! 🚀📚`,
+                `— Salam Hangat, Tim ${org}.`
+            ].join('\n');
+            return `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
+        }
+
+        function getQuickBarScheduleData() {
             const p = document.getElementById('adminBarPaketSelect').value;
             const k = document.getElementById('adminBarKelasSelect').value;
             const s = document.getElementById('adminBarSubjectSelect').value;
@@ -2429,8 +2710,30 @@ function upsertRowToSheet(ss, sheetName, headers, rowData) {
             url.searchParams.set('tutorId', t);
             if (s !== 'ALL') url.searchParams.set('subjects', s);
 
-            copyTextFallback(url.toString());
+            const tutors = (appConfig.tutors && appConfig.tutors.length) ? appConfig.tutors : DEFAULT_TUTORS;
+            const tutorObj = tutors.find(item => item.id === t) || tutors[0];
+
+            return {
+                link: url.toString(),
+                paketLabel: p === 'ALL' ? 'Semua Paket (A, B & C)' : p,
+                kelasLabel: k === 'ALL' ? 'Semua Kelas' : k,
+                subjectLabel: s === 'ALL' ? 'Semua Mata Pelajaran Sesuai Kurikulum' : s,
+                tutorName: tutorObj ? tutorObj.name : 'Pengawas PKBM'
+            };
+        }
+
+        document.getElementById('copyQuickScheduleLinkBtn')?.addEventListener('click', () => {
+            const info = getQuickBarScheduleData();
+            copyTextFallback(info.link);
             showToast('Tautan jadwal ujian sesuai pilihan bar atas berhasil disalin!', 'success');
+        });
+
+        document.getElementById('shareQuickScheduleWaBtn')?.addEventListener('click', () => {
+            const info = getQuickBarScheduleData();
+            copyTextFallback(info.link);
+            const waUrl = buildWhatsAppShareUrl(info.link, info.paketLabel, info.kelasLabel, info.subjectLabel, info.tutorName);
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+            showToast('Membuka WhatsApp untuk membagikan tautan ke grup...', 'success');
         });
 
         // =========================================================================
@@ -2624,8 +2927,20 @@ function upsertRowToSheet(ss, sheetName, headers, rowData) {
             url.searchParams.set('kelas', sub.kelas);
             url.searchParams.set('subject', sub.subject);
 
-            copyTextFallback(url.toString());
-            showToast(`Link perbaikan nilai untuk ${sub.studentName} disalin!`, 'success');
+            const finalLink = url.toString();
+            copyTextFallback(finalLink);
+
+            const waMsg = [
+                `*Tautan Perbaikan Nilai (Remidial) — ${appConfig.orgName || 'PKBM KARTIKA BHAKTI'}*`,
+                `Nama Peserta: *${sub.studentName}*`,
+                `Program/Kelas: *${sub.paket} • ${sub.kelas}*`,
+                `Mata Pelajaran: *${sub.subject}*`,
+                ``,
+                `Silakan buka tautan berikut untuk mengerjakan evaluasi perbaikan:`,
+                `${finalLink}`
+            ].join('\n');
+            window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(waMsg)}`, '_blank', 'noopener,noreferrer');
+            showToast(`Link perbaikan nilai untuk ${sub.studentName} disalin & siap dibagikan ke WA!`, 'success');
         };
 
         window.deleteSubmission = function(subId) {
@@ -2821,6 +3136,11 @@ function upsertRowToSheet(ss, sheetName, headers, rowData) {
             const sub = submissionsStore.find(s => s.id === subId);
             if (!sub || typeof html2pdf === 'undefined') return;
             const passed = sub.finalScore >= (appConfig.kkm || 70);
+            const studentInitials = (sub.studentName || 'PS').trim().slice(0, 2).toUpperCase();
+            const studentPhotoSrc = sub.photo || `https://placehold.co/90x120/1e3a8a/ffffff?text=${encodeURIComponent(studentInitials)}`;
+            const motivationText = passed
+                ? '"Alhamdulillah, lulus! Ini bukan garis finis, melainkan garis awal untuk tantangan yang lebih besar. Tetap membumi, terus belajar, dan jangan pernah merasa paling pintar." 🎓'
+                : '"Gagal hari ini bukan berarti kalah selamanya. Ini cuma cara semesta bilang, \'Persiapkan dirimu lebih baik lagi untuk kejutan yang lebih besar.\'" 💪🔥';
 
             const card = document.createElement('div');
             card.style.padding = '22px';
@@ -2840,13 +3160,23 @@ function upsertRowToSheet(ss, sheetName, headers, rowData) {
                         </div>
                     </div>
 
-                    <table style="width: 100%; font-size: 12px; margin-bottom: 16px; border-collapse: collapse;">
-                        <tr><td style="padding: 5px 0; width: 160px; color: #475569; font-weight: 600;">Nama Lengkap Peserta</td><td style="font-weight: 800;">: ${sub.studentName}</td></tr>
-                        <tr><td style="padding: 5px 0; color: #475569; font-weight: 600;">Program Kesetaraan</td><td style="font-weight: 700;">: ${sub.paket}</td></tr>
-                        <tr><td style="padding: 5px 0; color: #475569; font-weight: 600;">Kelas / Tingkatan</td><td style="font-weight: 700;">: ${sub.kelas}</td></tr>
-                        <tr><td style="padding: 5px 0; color: #475569; font-weight: 600;">Mata Pelajaran</td><td style="font-weight: 700;">: ${sub.subject}</td></tr>
-                        <tr><td style="padding: 5px 0; color: #475569; font-weight: 600;">Pengawas Ujian</td><td style="font-weight: 700;">: ${sub.tutorName || '-'}</td></tr>
-                    </table>
+                    <div style="display: flex; align-items: flex-start; gap: 16px; margin-bottom: 16px;">
+                        <div style="text-align: center; flex-shrink: 0;">
+                            <img src="${studentPhotoSrc}" style="width: 75px; height: 100px; object-fit: cover; border-radius: 8px; border: 1px solid #94a3b8;">
+                            <div style="font-size: 9px; color: #64748b; font-weight: 700; margin-top: 3px;">Pas Foto 3x4</div>
+                        </div>
+                        <table style="width: 100%; font-size: 12px; border-collapse: collapse;">
+                            <tr><td style="padding: 4px 0; width: 150px; color: #475569; font-weight: 600;">Nama Lengkap Peserta</td><td style="font-weight: 800;">: ${sub.studentName}</td></tr>
+                            <tr><td style="padding: 4px 0; color: #475569; font-weight: 600;">Program Kesetaraan</td><td style="font-weight: 700;">: ${sub.paket}</td></tr>
+                            <tr><td style="padding: 4px 0; color: #475569; font-weight: 600;">Kelas / Tingkatan</td><td style="font-weight: 700;">: ${sub.kelas}</td></tr>
+                            <tr><td style="padding: 4px 0; color: #475569; font-weight: 600;">Mata Pelajaran</td><td style="font-weight: 700;">: ${sub.subject}</td></tr>
+                            <tr><td style="padding: 4px 0; color: #475569; font-weight: 600;">Pengawas Ujian</td><td style="font-weight: 700;">: ${sub.tutorName || '-'}</td></tr>
+                        </table>
+                    </div>
+
+                    <div style="margin-bottom: 14px; padding: 10px 14px; border-radius: 8px; border: 1px solid ${passed ? '#6ee7b7' : '#fcd34d'}; background: ${passed ? '#ecfdf5' : '#fffbeb'}; color: ${passed ? '#064e3b' : '#78350f'}; font-size: 11px; font-weight: 700; text-align: center; line-height: 1.5;">
+                        ${motivationText}
+                    </div>
 
                     <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; display: flex; justify-content: space-between; align-items: center;">
                         <div style="font-size: 11.5px; line-height: 1.6;">
@@ -3171,6 +3501,26 @@ function upsertRowToSheet(ss, sheetName, headers, rowData) {
             showToast('Tautan jadwal ujian berhasil disalin!', 'success');
         });
 
+        document.getElementById('shareGeneratedScheduleWaBtn')?.addEventListener('click', () => {
+            const link = document.getElementById('generatedScheduleLinkInput').value;
+            const pVal = document.getElementById('linkBuilderPaketSelect').value;
+            const kVal = document.getElementById('linkBuilderKelasSelect').value;
+            const tVal = document.getElementById('linkBuilderTutorSelect').value;
+            const checked = Array.from(document.querySelectorAll('.link-subj-checkbox:checked')).map(c => c.value);
+
+            const tutors = (appConfig.tutors && appConfig.tutors.length) ? appConfig.tutors : DEFAULT_TUTORS;
+            const tutorObj = tutors.find(item => item.id === tVal) || tutors[0];
+
+            const pLabel = pVal === 'ALL' ? 'Semua Paket (A, B & C)' : pVal;
+            const kLabel = kVal === 'ALL' ? 'Semua Kelas' : kVal;
+            const sLabel = checked.length > 0 ? checked.join(', ') : 'Semua Mata Pelajaran';
+
+            copyTextFallback(link);
+            const waUrl = buildWhatsAppShareUrl(link, pLabel, kLabel, sLabel, tutorObj ? tutorObj.name : 'Pengawas PKBM');
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+            showToast('Membuka WhatsApp untuk membagikan tautan jadwal...', 'success');
+        });
+
         // =========================================================================
         // 11. TAB 3 ADMIN: PENGATURAN, PENGAWAS + FOTO, GAS & UNDUH APLIKASI
         // =========================================================================
@@ -3246,7 +3596,7 @@ function upsertRowToSheet(ss, sheetName, headers, rowData) {
             document.getElementById('newTutorNameInput').value = '';
             document.getElementById('newTutorRoleInput').value = '';
             pendingNewTutorPhoto = '';
-            document.getElementById('newTutorPhotoPreview').src = 'https://placehold.co/80x80/1e3a8a/fbbf24?text=FOTO';
+            document.getElementById('newTutorPhotoPreview').src = 'https://placehold.co/75x100/1e3a8a/fbbf24?text=3x4';
 
             renderTutorsList();
             syncAdminQuickControlBar();
@@ -3264,7 +3614,7 @@ function upsertRowToSheet(ss, sheetName, headers, rowData) {
                 return `
                     <div class="bg-white p-3 rounded-xl border ${isActive ? 'border-blue-900 ring-1 ring-blue-900' : 'border-slate-200'} flex items-center justify-between gap-2.5">
                         <div class="flex items-center gap-3 min-w-0">
-                            <img src="${t.photo || 'https://placehold.co/80x80/1e3a8a/fbbf24?text=PGW'}" alt="${t.name}" class="w-11 h-11 rounded-xl object-cover border border-slate-300 shrink-0">
+                            <img src="${t.photo || 'https://placehold.co/75x100/1e3a8a/fbbf24?text=3x4'}" alt="${t.name}" class="w-10 aspect-[3/4] rounded-xl object-cover object-top border border-slate-300 shrink-0">
                             <div class="min-w-0">
                                 <p class="text-xs font-extrabold text-slate-900 truncate">${t.name}</p>
                                 <p class="text-[11px] text-slate-500 truncate">${t.role || 'Pengawas Ujian'}</p>
